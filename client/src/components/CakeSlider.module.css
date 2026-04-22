@@ -1,0 +1,410 @@
+.section {
+  background: #FBF7F0;
+  padding: 60px 0 50px;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ── Header ───────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 48px 36px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.label {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #C9843A;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  color: #1A0A00;
+  line-height: 1.1;
+}
+.title em { font-style: italic; color: #C9843A; font-weight: 700; }
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.activeIndex {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #C9843A;
+  line-height: 1;
+  transition: opacity 0.2s;
+}
+.totalIndex {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #A0896D;
+}
+
+/* ── Scene / Viewport / Track ─────────────────────── */
+.scene {
+  perspective: 1200px;
+  perspective-origin: 50% 40%;
+  padding: 20px 0 30px;
+  overflow: hidden;
+}
+
+.viewport {
+  cursor: grab;
+  overflow: hidden;
+  padding: 30px 80px;
+  touch-action: pan-y;
+}
+.viewport.grabbing { cursor: grabbing; }
+
+.track {
+  display: flex;
+  gap: 22px;
+  will-change: transform;
+}
+
+/* ── Slide ────────────────────────────────────────── */
+.slide {
+  flex: 0 0 calc(100% / 1.4);
+  border-radius: 4px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: box-shadow 0.5s ease, transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease;
+  box-shadow: 0 4px 20px rgba(26,10,0,0.08);
+  opacity: 0.5;
+  transform: scale(0.95) rotateY(8deg);
+  cursor: pointer;
+}
+.slideActive {
+  opacity: 1;
+  transform: scale(1) rotateY(0deg);
+  box-shadow: 0 24px 80px rgba(26,10,0,0.22);
+  z-index: 2;
+}
+.slidePrev { transform: scale(0.95) rotateY(12deg); }
+.slideNext { transform: scale(0.95) rotateY(-12deg); }
+
+.slideImg {
+  height: 420px;
+  position: relative;
+  overflow: hidden;
+}
+.slideImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+.slideImgOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background 0.5s ease;
+}
+.slideTag {
+  position: absolute;
+  top: 18px; left: 18px;
+  background: #1A0A00;
+  color: #C9843A;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  z-index: 3;
+}
+.slideNum {
+  position: absolute;
+  top: 18px; right: 18px;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: rgba(245,230,200,0.5);
+  z-index: 3;
+}
+.expandBtn {
+  position: absolute;
+  bottom: 16px; right: 16px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(26,10,0,0.55);
+  border: 1px solid rgba(245,230,200,0.15);
+  color: rgba(245,230,200,0.8);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  transition: background 0.2s, transform 0.2s;
+  animation: fadeIn 0.3s ease both;
+}
+.expandBtn:hover { background: rgba(201,132,58,0.6); transform: scale(1.12); }
+
+.slideInfo {
+  padding: 22px 26px 24px;
+  transition: background 0.5s ease;
+}
+.slideName {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  transition: color 0.4s;
+}
+.slideDesc {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  transition: color 0.4s;
+}
+.slideFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.slidePrice {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 700;
+  transition: color 0.4s;
+}
+.slideBtn {
+  border: none;
+  padding: 10px 18px;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  animation: fadeIn 0.35s ease both;
+}
+.slideBtn:hover { opacity: 0.85; transform: translateY(-2px); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Progress ─────────────────────────────────────── */
+.progressWrap {
+  height: 1px;
+  background: rgba(26,10,0,0.1);
+  margin: 28px 48px 0;
+  border-radius: 1px;
+  overflow: hidden;
+}
+.progressBar {
+  height: 100%;
+  background: #C9843A;
+  border-radius: 1px;
+  transition: width 0.06s linear;
+}
+
+/* ── Dots ─────────────────────────────────────────── */
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 48px 0;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(26,10,0,0.15);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+.dotActive {
+  background: #C9843A;
+  transform: scale(1.5);
+}
+
+/* ── Active strip ─────────────────────────────────── */
+.activeInfo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 48px 0;
+  border-top: 1px solid rgba(26,10,0,0.07);
+  margin-top: 32px;
+}
+.activeEmoji { font-size: 2.2rem; }
+.activeName {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1A0A00;
+}
+.activePrice {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #C9843A;
+  margin-top: 2px;
+}
+.activeDesc {
+  margin-left: auto;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #7A5C44;
+  font-weight: 300;
+  text-align: right;
+  max-width: 280px;
+}
+
+/* ── 360° Pop-up backdrop ─────────────────────────── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,4,0,0.78);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  animation: backdropIn 0.3s ease both;
+}
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Pop card ─────────────────────────────────────── */
+.popCard {
+  position: relative;
+  width: min(90vw, 480px);
+  border-radius: 6px;
+  overflow: hidden;
+  animation: cardIn 0.45s cubic-bezier(0.23, 1, 0.32, 1) both;
+  cursor: grab;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.6);
+  will-change: transform;
+}
+.popCard.popGrabbing { cursor: grabbing; }
+
+@keyframes cardIn {
+  from { opacity: 0; transform: scale(0.7) rotateY(-20deg) rotateX(8deg); }
+  to   { opacity: 1; transform: scale(1) rotateY(0deg) rotateX(0deg); }
+}
+
+.popImg {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  pointer-events: none;
+  display: block;
+}
+.popInfo {
+  padding: 24px 28px 28px;
+  background: #1A0A00;
+}
+.popName {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #F5E6C8;
+  margin-bottom: 6px;
+}
+.popDesc {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #A0896D;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.popFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.popPrice {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  font-style: italic;
+  font-weight: 700;
+}
+.popBtn {
+  border: none;
+  padding: 11px 22px;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.popBtn:hover { opacity: 0.85; transform: translateY(-2px); }
+
+.popClose {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(26,10,0,0.6);
+  border: 1px solid rgba(245,230,200,0.15);
+  color: #F5E6C8;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background 0.2s;
+  line-height: 1;
+}
+.popClose:hover { background: rgba(201,132,58,0.5); }
+
+.popHint {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,230,200,0.35);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 900px) {
+  .slide    { flex: 0 0 85vw; }
+  .slideImg { height: 320px; }
+  .header, .progressWrap, .dots, .activeInfo { padding-left: 24px; padding-right: 24px; }
+  .viewport { padding: 20px 24px; }
+  .activeDesc { display: none; }
+}
+@media (max-width: 560px) {
+  .slide    { flex: 0 0 92vw; }
+  .slideImg { height: 240px; }
+}
