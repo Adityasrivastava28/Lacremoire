@@ -1,5 +1,4 @@
-
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import CakeCard from "../components/CakeCard";
 import CakeSlider from "../components/CakeSlider";
@@ -8,33 +7,77 @@ import styles from "./HomePage.module.css";
 
 const TESTIMONIALS = [
   { name: "Priya Mehta",      city: "Mumbai", text: "The Midnight Espresso changed my entire understanding of dessert. I've ordered six times.", stars: 5 },
-  { name: "James O'Sullivan", city: "Dublin", text: "Lemon Séville is poetry. I don't say this lightly — I'm a chef of 20 years.",               stars: 5 },
-  { name: "Yuki Tanaka",      city: "Kyoto",  text: "The Matcha Zen is more authentic than anything I've had in Japan. Truly impressive.",        stars: 5 },
+  { name: "James O'Sullivan", city: "Dublin", text: "Lemon Séville is poetry. I don't say this lightly — I'm a chef of 20 years.", stars: 5 },
+  { name: "Yuki Tanaka",      city: "Kyoto",  text: "The Matcha Zen is more authentic than anything I've had in Japan. Truly impressive.", stars: 5 },
 ];
 
-const MARQUEE_ITEMS = ["Handcrafted Daily", "Free Delivery Over ₹999", "No Artificial Flavours", "Same-Day Orders Welcome", "Small Batch Baking", "100% Natural Ingredients"];
+const MARQUEE_ITEMS = [
+  { icon: "✦", text: "Handcrafted Daily" },
+  { icon: "✦", text: "Free Delivery Over ₹999" },
+  { icon: "✦", text: "No Artificial Flavours" },
+  { icon: "✦", text: "Same-Day Orders Welcome" },
+  { icon: "✦", text: "100% Natural Ingredients" },
+];
+
+const STATS = [
+  { icon: "✦", num: "48+",        label: "Unique Flavors" },
+  { icon: "✦", num: "12K+",       label: "Happy Customers" },
+  { icon: "✦", num: "100%",       label: "Natural Ingredients" },
+  { icon: "✦", num: "Small Batch", label: "Made With Care" },
+];
+
+import cakeImg from "./cake.png";
+const HERO_IMAGE = cakeImg;
 
 export default function HomePage() {
   const { products, loading } = useProducts();
-  const featuredRef           = useRef(null);
+  const featuredRef = useRef(null);
+  const [imgErr, setImgErr] = useState(false);
 
   return (
     <main>
-      {/* HERO */}
+
+      {/* ── HERO ─────────────────────────────── */}
       <section className={styles.hero}>
+        {/* Dark background always */}
         <div className={styles.heroBg} />
-        <div className={styles.heroGrain} />
-        <div className={`container ${styles.heroContent}`}>
+
+        {/* RIGHT SIDE — cake image absolutely positioned */}
+        <div className={styles.heroImgSide}>
+          {!imgErr ? (
+            <img
+              src={HERO_IMAGE}
+              alt="La Crémoire Cheesecake"
+              className={styles.heroImg}
+              onError={() => setImgErr(true)}
+            />
+          ) : (
+            <div className={styles.heroImgFallback}>🎂</div>
+          )}
+          {/* fade left edge of image into dark background */}
+          <div className={styles.heroImgFade} />
+        </div>
+
+        {/* LEFT SIDE — text content */}
+        <div className={styles.heroInner}>
           <div className={styles.heroLeft}>
-            <p className={styles.eyebrow}>Artisan Cheesecakes — Est. 2014</p>
+            <div className={styles.heroEyebrow}>
+              <span className={styles.eyebrowLine} />
+              Crafted With Passion
+              <span className={styles.eyebrowLine} />
+            </div>
+
             <h1 className={styles.heroTitle}>
               Every Slice<br />
               <em>Tells a Story</em>
             </h1>
+
             <p className={styles.heroDesc}>
-              Handcrafted in small batches with the finest ingredients from around the world.
-              Because you deserve more than ordinary.
+              Handcrafted in small batches with the finest ingredients
+              from around the world. Because you deserve
+              more than ordinary.
             </p>
+
             <div className={styles.heroCta}>
               <button
                 className={styles.btnPrimary}
@@ -44,41 +87,58 @@ export default function HomePage() {
               </button>
               <Link to="/menu" className={styles.btnOutline}>Full Collection</Link>
             </div>
-            <div className={styles.stats}>
-              {[["48+","Unique flavors"],["12K","Happy customers"],["100%","Natural ingredients"]].map(([n,l]) => (
-                <div key={l}>
-                  <div className={styles.statNum}>{n}</div>
-                  <div className={styles.statLabel}>{l}</div>
-                </div>
-              ))}
-            </div>
           </div>
-          <div className={styles.heroRight}>
-            <div className={styles.plate}>
-              <div className={styles.plateInner} />
-              <span className={styles.plateEmoji}>🎂</span>
-            </div>
+
+          {/* Premium badge — top right */}
+          <div className={styles.heroBadge}>
+            <svg viewBox="0 0 120 120" className={styles.badgeSvg}>
+              <defs>
+                <path id="circle-top"    d="M 60,60 m -40,0 a 40,40 0 1,1 80,0" />
+                <path id="circle-bottom" d="M 60,60 m -40,0 a 40,40 0 0,0 80,0" />
+              </defs>
+              <circle cx="60" cy="60" r="54" fill="none" stroke="#C9843A" strokeWidth="1" />
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#C9843A" strokeWidth="0.5" opacity="0.5" />
+              <text className={styles.badgeTextPath}>
+                <textPath href="#circle-top" startOffset="12%">PREMIUM &nbsp;&nbsp; EST. 2020 &nbsp;&nbsp;</textPath>
+              </text>
+              <text className={styles.badgeTextPath}>
+                <textPath href="#circle-bottom" startOffset="14%">QUALITY &nbsp;&nbsp; ARTISAN &nbsp;&nbsp;</textPath>
+              </text>
+              <text x="60" y="55" textAnchor="middle" className={styles.badgeLC}>LC</text>
+            </svg>
           </div>
+        </div>
+
+        {/* Stats bar — bottom */}
+        <div className={styles.statsBar}>
+          {STATS.map((s, i) => (
+            <div key={i} className={styles.statItem}>
+              <span className={styles.statIcon}>{s.icon}</span>
+              <span className={styles.statNum}>{s.num}</span>
+              <span className={styles.statLabel}>{s.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* MARQUEE */}
+      {/* ── MARQUEE ──────────────────────────── */}
       <div className={styles.marqueeWrap}>
         <div className={styles.marqueeInner}>
-          {[...Array(4)].map((_, i) =>
-            MARQUEE_ITEMS.map((item) => (
-              <span key={`${i}-${item}`} className={styles.marqueeItem}>
-                {item} <span className={styles.marqueeDiv}>✦</span>
+          {[...Array(6)].map((_, i) =>
+            MARQUEE_ITEMS.map((item, j) => (
+              <span key={`${i}-${j}`} className={styles.marqueeItem}>
+                <span className={styles.marqueeIcon}>{item.icon}</span>
+                {item.text}
               </span>
             ))
           )}
         </div>
       </div>
 
-      {/* ── SMOOTH DRAG SLIDER ── */}
+      {/* ── SLIDER ───────────────────────────── */}
       <CakeSlider />
 
-      {/* FEATURED GRID */}
+      {/* ── FEATURED GRID ────────────────────── */}
       <section ref={featuredRef} className={styles.featured} id="cakes">
         <div className="container">
           <p className={styles.sectionLabel}>Browse All</p>
@@ -87,9 +147,7 @@ export default function HomePage() {
             <Link to="/menu" className={styles.viewAll}>View all →</Link>
           </div>
           {loading ? (
-            <div className={styles.loading}>
-              <div className={styles.spinner} />
-            </div>
+            <div className={styles.loading}><div className={styles.spinner} /></div>
           ) : (
             <div className={styles.grid}>
               {products.slice(0, 6).map((cake) => (
@@ -100,7 +158,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* STORY */}
+      {/* ── STORY ────────────────────────────── */}
       <section className={styles.story} id="story">
         <div className={styles.storyInner}>
           <div className={styles.storyVisual}>
@@ -118,7 +176,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
+      {/* ── TESTIMONIALS ─────────────────────── */}
       <section className={styles.reviews} id="reviews">
         <div className="container">
           <p className={styles.sectionLabel}>What People Say</p>
@@ -136,12 +194,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA BANNER */}
+      {/* ── CTA ──────────────────────────────── */}
       <section className={styles.ctaBanner}>
         <h2 className={styles.ctaTitle}>Ready for Your <em>First Slice?</em></h2>
         <p className={styles.ctaSub}>Free delivery within Bhopal · Order by 4PM for same-day delivery</p>
         <Link to="/menu" className={styles.ctaBtn}>Order Now</Link>
       </section>
+
     </main>
   );
 }

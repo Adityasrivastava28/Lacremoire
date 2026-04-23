@@ -8,11 +8,11 @@ A full-stack e-commerce web application for an artisan cheesecake brand, built w
 
 ## Screenshots
 
-(screenshots/image.png) 
-(screenshots/image1.png) 
-(screenshots/image2.png) 
-(screenshots/image3.png)
-(screenshots/image4.png)
+[Homepage](./screenshots/Homepage.png)
+[Menu](./screenshots/Menu.png) 
+[Slider](./screenshots/Slider.png) 
+[Cart](./screenshots/Cart.png)
+[Checkout](./screenshots/Checkout.png)
 ---
 
 ## Features
@@ -112,7 +112,7 @@ la-cremoire/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/Adityasrivastava28/Lacremoire.git
+git clone https://github.com/YOUR_USERNAME/la-cremoire.git
 cd la-cremoire
 ```
 

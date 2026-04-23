@@ -4,9 +4,9 @@ import { useCart } from "../context/CartContext";
 import styles from "./CakeCard.module.css";
 
 export default function CakeCard({ cake }) {
-  const { addItem }       = useCart();
-  const [added, setAdded] = useState(false);
-  const [hover, setHover] = useState(false);
+  const { addItem }           = useCart();
+  const [added, setAdded]     = useState(false);
+  const [imgErr, setImgErr]   = useState(false);
 
   const handleAdd = (e) => {
     e.preventDefault();
@@ -16,37 +16,46 @@ export default function CakeCard({ cake }) {
   };
 
   return (
-    <Link
-      to={`/product/${cake.slug}`}
-      className={styles.card}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-    >
-      <div className={styles.imgWrap} style={{ background: cake.bgGradient }}>
-        <span
-          className={styles.emoji}
-          style={{ transform: hover ? "scale(1.14) rotate(-5deg)" : "scale(1)" }}
-        >
-          {cake.emoji}
-        </span>
+    <Link to={`/product/${cake.slug}`} className={styles.card}>
+
+      {/* Image */}
+      <div className={styles.imgBox}>
+        {cake.image && !imgErr ? (
+          <img
+            src={cake.image}
+            alt={cake.name}
+            className={styles.img}
+            draggable={false}
+            onError={() => setImgErr(true)}
+          />
+        ) : (
+          <div className={styles.imgFallback} style={{ background: cake.bgGradient }}>
+            <span>{cake.emoji}</span>
+          </div>
+        )}
+        {/* subtle dark vignette at bottom */}
+        <div className={styles.imgVignette} />
         {cake.tag && <span className={styles.tag}>{cake.tag}</span>}
-        {!cake.inStock && <span className={styles.soldOut}>Sold Out</span>}
       </div>
 
+      {/* Body */}
       <div className={styles.body}>
         <h3 className={styles.name}>{cake.name}</h3>
-        <p className={styles.desc}>{cake.desc || cake.description}</p>
+        <p className={styles.desc}>{cake.description || cake.desc}</p>
         <div className={styles.footer}>
-          <span className={styles.price}>₹{cake.price.toLocaleString()}</span>
+          <span className={styles.price} style={{ color: cake.accentColor || "#C9843A" }}>
+            ₹{cake.price.toLocaleString()}
+          </span>
           <button
             className={`${styles.addBtn} ${added ? styles.added : ""}`}
             onClick={handleAdd}
             disabled={!cake.inStock}
           >
-            {added ? "✓ Added!" : cake.inStock ? "Add to Cart" : "Unavailable"}
+            {added ? "✓ Added" : cake.inStock ? "Add to Cart" : "Unavailable"}
           </button>
         </div>
       </div>
+
     </Link>
   );
 }
